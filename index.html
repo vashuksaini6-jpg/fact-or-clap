@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7438784974692214" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Fact or Cap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:#0a1a0a;overflow-x:hidden}
+.page{display:none;position:fixed;top:0;left:0;width:100%;height:100%;overflow-y:auto;z-index:1}
+.page.active{display:flex;flex-direction:column}
+
+/* HOME */
+#home{background:linear-gradient(180deg,#0a1a0a,#1a3a1a,#0a1a0a);align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hp{position:absolute;background:rgba(50,205,50,0.08);border-radius:50%;animation:hpf linear infinite}
+@keyframes hpf{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.hcon{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+
+/* LOGO */
+.flogo{width:130px;height:130px;position:relative;margin:0 auto 20px;animation:flp 3s infinite}
+@keyframes flp{0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(241,196,15,0.4))}50%{transform:scale(1.06);filter:drop-shadow(0 0 35px rgba(241,196,15,0.7))}}
+.flogo-box{width:120px;height:120px;border-radius:25px;background:linear-gradient(135deg,#1a3a1a,#2d5a2d);position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(50,205,50,0.3);border:3px solid rgba(241,196,15,0.3)}
+.flogo-check{width:35px;height:35px;background:#27ae60;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:900;margin-bottom:5px}
+.flogo-x{width:35px;height:35px;background:#e74c3c;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:900}
+.flogo-vs{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:25px;height:25px;background:#f1c40f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:#0a1a0a;border:2px solid white;z-index:2}
+
+.ftitle{font-size:34px;font-weight:900;letter-spacing:3px;margin-top:10px}
+.ftitle .ft1{color:#f1c40f;display:block;font-size:16px;letter-spacing:8px;margin-bottom:5px}
+.ftitle .ft2{color:#fff;font-size:36px;display:block;text-shadow:0 0 20px rgba(50,205,50,0.4)}
+.ftitle .ft3{color:#f1c40f;font-size:36px}
+.fsub{color:rgba(50,205,50,0.5);font-size:12px;margin-top:10px;letter-spacing:4px}
+
+.fpbtn{margin-top:40px;width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#27ae60,#1a8a4a);border:4px solid rgba(241,196,15,0.3);color:white;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 0 40px rgba(50,205,50,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fpg 3s infinite}
+@keyframes fpg{0%,100%{box-shadow:0 0 30px rgba(50,205,50,0.3)}50%{box-shadow:0 0 50px rgba(50,205,50,0.6)}}
+.fpbtn .fpa{width:0;height:0;border-left:25px solid white;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-bottom:8px;margin-left:5px}
+.fpbtn:active{transform:scale(0.93)}
+
+.fstats{margin-top:35px;display:flex;gap:20px;background:rgba(50,205,50,0.06);padding:12px 20px;border-radius:20px;border:1px solid rgba(50,205,50,0.12)}
+.fsi{text-align:center}
+.fsn{color:#f1c40f;font-size:20px;font-weight:800}
+.fsl{color:rgba(50,205,50,0.4);font-size:9px;margin-top:3px;letter-spacing:1px}
+.fbdg{margin-top:20px;background:rgba(241,196,15,0.08);border:1px solid rgba(241,196,15,0.15);padding:8px 20px;border-radius:20px;color:#f1c40f;font-size:11px;letter-spacing:2px}
+.flinks{margin-top:15px;display:flex;gap:20px;justify-content:center}
+.flinks a{color:rgba(50,205,50,0.3);font-size:10px;text-decoration:none}
+
+/* LEVELS */
+#levels{background:linear-gradient(180deg,#0a1a0a,#061206)}
+.lvh{background:linear-gradient(135deg,#1a8a4a,#27ae60);padding:20px;display:flex;align-items:center;gap:15px;position:sticky;top:0;z-index:10}
+.bk{background:rgba(255,255,255,0.2);border:none;color:white;width:40px;height:40px;border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bk:active{background:rgba(255,255,255,0.3)}
+.lvh h2{color:white;font-size:22px;font-weight:800}
+.lpr{padding:15px 20px;display:flex;align-items:center;gap:10px}
+.lpb{flex:1;height:8px;background:#0a1a0a;border-radius:4px;overflow:hidden}
+.lpfl{height:100%;background:linear-gradient(90deg,#1a8a4a,#27ae60);border-radius:4px;transition:width 0.5s}
+.lptx{color:rgba(50,205,50,0.5);font-size:13px;min-width:60px;text-align:right}
+.lvgd{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px 15px 100px}
+.lvb{aspect-ratio:1;border-radius:15px;border:none;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.lvb.dn{background:linear-gradient(135deg,#27ae60,#1a8a4a);color:white}
+.lvb.cr{background:linear-gradient(135deg,#1a8a4a,#27ae60);color:white;animation:lcp 2s infinite}
+@keyframes lcp{0%,100%{box-shadow:0 0 15px rgba(50,205,50,0.3)}50%{box-shadow:0 0 25px rgba(50,205,50,0.6)}}
+.lvb.lk{background:#0a1a0a;color:#1a3a1a;cursor:not-allowed}
+.lvs{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#f1c40f;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.lvl{position:absolute;font-size:9px;color:#1a3a1a;font-weight:900}
+
+/* GAME */
+#game{background:#0a1a0a;position:relative}
+.gfill{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.gwrap{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100%}
+.ghd{display:flex;align-items:center;padding:12px;gap:10px}
+.gbk{background:rgba(0,0,0,0.4);border:none;color:white;width:38px;height:38px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gln{background:rgba(0,0,0,0.4);color:#f1c40f;padding:5px 14px;border-radius:15px;font-size:12px;font-weight:700}
+.gscore{margin-left:auto;background:rgba(0,0,0,0.4);color:#27ae60;padding:5px 14px;border-radius:15px;font-size:12px;font-weight:700}
+
+/* SPLIT TOP BUTTONS */
+.split-top{display:flex;width:100%;height:120px}
+.fact-btn{width:50%;height:100%;background:linear-gradient(180deg,#1a6a3a,#27ae60);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:none;color:white;font-size:22px;font-weight:900;transition:all 0.3s;border-right:2px solid rgba(255,255,255,0.2)}
+.fact-btn:active{opacity:0.8}
+.fact-btn.picked{box-shadow:inset 0 0 0 4px #f1c40f}
+.fact-btn.correct{background:linear-gradient(180deg,#27ae60,#2ecc71)}
+.fact-btn.wrong{background:linear-gradient(180deg,#7f8c8d,#95a5a6)}
+.cap-btn{width:50%;height:100%;background:linear-gradient(180deg,#c0392b,#e74c3c);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:none;color:white;font-size:22px;font-weight:900;transition:all 0.3s;border-left:2px solid rgba(255,255,255,0.2)}
+.cap-btn:active{opacity:0.8}
+.cap-btn.picked{box-shadow:inset 0 0 0 4px #f1c40f}
+.cap-btn.correct{background:linear-gradient(180deg,#27ae60,#2ecc71)}
+.cap-btn.wrong{background:linear-gradient(180deg,#7f8c8d,#95a5a6)}
+.btn-emoji{font-size:35px;margin-bottom:5px}
+.btn-label{font-size:18px;letter-spacing:2px}
+
+/* FACT CARD */
+.fact-card{margin:15px;background:linear-gradient(145deg,#1a3a1a,#0d2b0d);border:2px solid rgba(50,205,50,0.15);border-radius:25px;padding:25px 20px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fact-category{background:rgba(241,196,15,0.15);color:#f1c40f;padding:5px 15px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:15px}
+.fact-emoji{font-size:50px;margin-bottom:15px}
+.fact-text{color:white;font-size:18px;font-weight:700;line-height:1.5}
+.fact-quote{color:rgba(241,196,15,0.4);font-size:30px;margin-bottom:5px}
+
+/* RESULT */
+.result-box{margin:0 15px 15px;background:rgba(0,0,0,0.4);border-radius:20px;padding:20px;display:none;text-align:center}
+.result-verdict{font-size:24px;font-weight:900;margin-bottom:8px}
+.result-verdict.right{color:#27ae60}
+.result-verdict.wrong{color:#e74c3c}
+.result-explain{color:rgba(255,255,255,0.7);font-size:13px;line-height:1.5;margin-bottom:12px}
+.result-pct{color:rgba(241,196,15,0.6);font-size:11px;margin-bottom:15px}
+.nxt-btn{background:linear-gradient(135deg,#27ae60,#1a8a4a);color:white;border:none;padding:12px 35px;border-radius:22px;font-size:15px;font-weight:700;cursor:pointer}
+.nxt-btn:active{opacity:0.8}
+
+/* OVERLAYS */
+.ov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,15,5,0.92);z-index:100;align-items:center;justify-content:center}
+.ov.act{display:flex}
+.pp{background:white;border-radius:25px;padding:28px;text-align:center;width:85%;max-width:340px;animation:ppi 0.4s}
+@keyframes ppi{0%{transform:scale(0.5) translateY(30px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.ppic{width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:white;margin:0 auto 12px}
+.ppic.win{background:linear-gradient(135deg,#27ae60,#1a8a4a)}
+.ppic.end{background:linear-gradient(135deg,#f1c40f,#f39c12)}
+.pp h3{font-size:20px;color:#0a1a0a;margin-bottom:6px}
+.pp .psub{font-size:13px;color:#27ae60;font-weight:600;margin-bottom:4px}
+.pp .pdesc{font-size:12px;color:rgba(0,0,0,0.5);margin-bottom:12px;font-style:italic}
+.ppb{background:linear-gradient(135deg,#1a8a4a,#27ae60);color:white;border:none;padding:12px 32px;border-radius:22px;font-size:14px;font-weight:700;cursor:pointer;margin:4px}
+.ppb:active{opacity:0.8}
+.ppb.sec{background:#e8f5e8;color:#1a8a4a}
+.ppb.game-link{background:linear-gradient(135deg,#6d28d9,#a855f7);margin-top:8px}
+
+.mbtn{position:fixed;bottom:20px;right:20px;width:42px;height:42px;border-radius:50%;background:rgba(50,205,50,0.2);border:2px solid rgba(50,205,50,0.4);color:#27ae60;font-size:13px;font-weight:700;cursor:pointer;z-index:50;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<div class="page active" id="home">
+<div class="hp" style="width:4px;height:4px;left:10%;animation-duration:8s;"></div>
+<div class="hp" style="width:6px;height:6px;left:25%;animation-duration:12s;animation-delay:1s;"></div>
+<div class="hp" style="width:3px;height:3px;left:40%;animation-duration:9s;animation-delay:2s;"></div>
+<div class="hp" style="width:5px;height:5px;left:55%;animation-duration:11s;animation-delay:0.5s;"></div>
+<div class="hp" style="width:4px;height:4px;left:70%;animation-duration:10s;animation-delay:3s;"></div>
+<div class="hp" style="width:7px;height:7px;left:85%;animation-duration:13s;animation-delay:1.5s;"></div>
+<div class="hcon">
+<div class="flogo">
+<div class="flogo-box">
+<div class="flogo-check">&#10003;</div>
+<div class="flogo-vs">VS</div>
+<div class="flogo-x">&#10007;</div>
+</div>
+</div>
+<div class="ftitle">
+<span class="ft1">IS IT REAL?</span>
+<span class="ft2">FACT <span class="ft3">or CAP</span></span>
+</div>
+<div class="fsub">100 MIND BLOWING FACTS</div>
+<button class="fpbtn" onclick="startGame()"><div class="fpa"></div>PLAY</button>
+<div class="fstats">
+<div class="fsi"><div class="fsn" id="hcn">0</div><div class="fsl">COMPLETED</div></div>
+<div class="fsi"><div class="fsn" id="htot">100</div><div class="fsl">FACTS</div></div>
+<div class="fsi"><div class="fsn" id="hscr">0%</div><div class="fsl">ACCURACY</div></div>
+</div>
+<div class="fbdg">CAN YOU SPOT THE LIES?</div>
+<div class="flinks">
+<a href="privacy.html">Privacy Policy</a>
+<a href="about.html">About</a>
+</div>
+</div>
+</div>
+
+<div class="page" id="levels">
+<div class="lvh"><button class="bk" onclick="showHome()">&#8592;</button><h2>Select Level</h2></div>
+<div class="lpr"><div class="lpb"><div class="lpfl" id="pf" style="width:0%"></div></div><div class="lptx" id="pt">0/100</div></div>
+<div class="lvgd" id="lvg"></div>
+</div>
+
+<div class="page" id="game">
+<div class="gfill" id="gfill" style="background:linear-gradient(180deg,#0a1a0a,#1a3a1a);"></div>
+<div class="gwrap">
+<div class="ghd">
+<button class="gbk" onclick="showLevels()">&#8592;</button>
+<div class="gln" id="gbn">Level 1</div>
+<div class="gscore" id="gsc">Score: 0/0</div>
+</div>
+<div class="split-top">
+<button class="fact-btn" id="fbtn" onclick="answer(true)">
+<div class="btn-emoji">&#9989;</div>
+<div class="btn-label">FACT</div>
+</button>
+<button class="cap-btn" id="cbtn" onclick="answer(false)">
+<div class="btn-emoji">&#10060;</div>
+<div class="btn-label">CAP</div>
+</button>
+</div>
+<div class="fact-card" id="fcard">
+<div class="fact-category" id="fcat">ANIMALS</div>
+<div class="fact-emoji" id="femo"></div>
+<div class="fact-quote">"</div>
+<div class="fact-text" id="ftxt">Loading fact...</div>
+</div>
+<div class="result-box" id="rbox">
+<div class="result-verdict" id="rver">CORRECT!</div>
+<div class="result-explain" id="rexp">Explanation here</div>
+<div class="result-pct" id="rpct">75% got this right</div>
+<button class="nxt-btn" onclick="nextLvl()">Next Fact</button>
+</div>
+</div>
+</div>
+
+<div class="ov" id="tov"><div class="pp">
+<div class="ppic win" id="ppe"></div>
+<h3 id="ppt">Title</h3>
+<div class="psub" id="ppl">Level 1</div>
+<div class="pdesc" id="ppd">Description</div>
+<button class="ppb" onclick="closeTov();nextLvl();">Next Fact</button><br>
+<button class="ppb sec" onclick="closeTov();showLevels();">All Levels</button>
+</div></div>
+
+<div class="ov" id="endov"><div class="pp">
+<div class="ppic end">&#127942;</div>
+<h3>All 100 Facts Done!</h3>
+<div class="psub" id="endscore">Score: 0/100</div>
+<div class="pdesc">You are a Fact Master!</div>
+<button class="ppb" onclick="closeEnd();showHome();">Home</button>
+<button class="ppb game-link" onclick="window.open('https://as-you-like-my.vercel.app','_blank')">Play: As You Like It</button>
+<button class="ppb game-link" onclick="window.open('https://trickyourmind.vercel.app','_blank')">Play: Trick Your Mind</button>
+</div></div>
+
+<button class="mbtn" id="mbtn" onclick="togM()">ON</button>
+
+<script>
+var cl=JSON.parse(localStorage.getItem('foc1')||'[]');
+var scores=JSON.parse(localStorage.getItem('foc1s')||'{}');
+var cur=0;var ac=null;var mo=false;var mt=null;var ans=false;
+var totalRight=0;var totalAnswered=0;
+
+function initA(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,ac.currentTime);o.start();o.stop(ac.currentTime+0.01);}catch(e){}}
+
+var qs=[
+{fact:"Octopuses have 3 hearts",real:true,cat:"ANIMALS",emo:"&#129425;",exp:"Its true! Two pump blood to gills and one pumps to the rest of the body. The main heart stops when they swim which is why they prefer crawling.",pct:65},
+{fact:"Goldfish have a 3 second memory",real:false,cat:"ANIMALS",emo:"&#128032;",exp:"Total cap! Goldfish can remember things for months. Scientists trained them to press levers for food and they remembered for over 5 months.",pct:30},
+{fact:"A group of flamingos is called a flamboyance",real:true,cat:"ANIMALS",emo:"&#129449;",exp:"Yes! A group of flamingos is genuinely called a flamboyance. Living up to their name!",pct:45},
+{fact:"Cows can walk upstairs but not downstairs",real:true,cat:"ANIMALS",emo:"&#128004;",exp:"Fact! Their knees dont bend the right way to walk down stairs comfortably. Getting a cow upstairs is a very bad idea.",pct:40},
+{fact:"Sharks are older than trees",real:true,cat:"ANIMALS",emo:"&#129416;",exp:"Mind blowing but true! Sharks have been around for 400 million years while trees are only 350 million years old.",pct:25},
+{fact:"Elephants can jump higher than houses",real:true,cat:"FUNNY WEIRD",emo:"&#128024;",exp:"Technically true because houses cant jump at all! But elephants actually cant jump either. This is a trick fact!",pct:50},
+{fact:"Bananas are technically berries but strawberries are not",real:true,cat:"FOOD",emo:"&#127827;",exp:"Botanically true! Bananas meet all berry criteria while strawberries are actually accessory fruits. Science is weird.",pct:35},
+{fact:"Honey never expires and 3000 year old honey is still edible",real:true,cat:"FOOD",emo:"&#127855;",exp:"Archaeologists found 3000 year old honey in Egyptian tombs and it was perfectly fine to eat. Honey is basically immortal.",pct:55},
+{fact:"Carrots were originally purple not orange",real:true,cat:"FOOD",emo:"&#129365;",exp:"True! Dutch farmers bred orange carrots in the 17th century to honor William of Orange. Before that most carrots were purple.",pct:30},
+{fact:"Humans share 60% of their DNA with bananas",real:true,cat:"HUMAN BODY",emo:"&#127820;",exp:"Surprisingly true! About 60% of our genes have a recognizable counterpart in bananas. We are all part banana.",pct:40},
+{fact:"Your nose can remember 50000 different scents",real:true,cat:"HUMAN BODY",emo:"&#128067;",exp:"The human nose is incredibly powerful. It can distinguish between roughly 50000 different smells. Dogs can smell even more.",pct:50},
+{fact:"Humans glow in the dark but its too faint to see",real:true,cat:"HUMAN BODY",emo:"&#10024;",exp:"Fact! The human body emits tiny amounts of bioluminescent light but its 1000 times weaker than what our eyes can detect.",pct:25},
+{fact:"You eat about 8 spiders in your sleep every year",real:false,cat:"FUNNY WEIRD",emo:"&#128375;",exp:"Total cap! This myth was actually created in 1993 to show how easily people believe fake facts. Spiders avoid sleeping humans.",pct:45},
+{fact:"The inventor of the Pringles can is buried in one",real:true,cat:"FUNNY WEIRD",emo:"&#129364;",exp:"Fredric Baur invented the iconic Pringles can and requested his ashes be buried in one. His family honored his wish in 2008.",pct:35},
+{fact:"A day on Venus is longer than its year",real:true,cat:"SPACE",emo:"&#127759;",exp:"Venus takes 243 Earth days to rotate once but only 225 Earth days to orbit the Sun. So a day is literally longer than a year there.",pct:40},
+{fact:"There are more stars in the universe than grains of sand on Earth",real:true,cat:"SPACE",emo:"&#11088;",exp:"Scientists estimate there are about 70 sextillion stars versus only 7.5 quintillion grains of sand. Space always wins.",pct:55},
+{fact:"The Great Wall of China is visible from space",real:false,cat:"FUNNY WEIRD",emo:"&#127984;",exp:"Cap! Astronauts have confirmed its way too thin to see from orbit. Many highways are wider than the Great Wall.",pct:70},
+{fact:"Lightning is 5 times hotter than the surface of the Sun",real:true,cat:"SPACE",emo:"&#9889;",exp:"A bolt of lightning can reach 30000 Kelvin while the Suns surface is about 5778 Kelvin. Lightning is insanely hot!",pct:30},
+{fact:"Scotland's national animal is the unicorn",real:true,cat:"FUNNY WEIRD",emo:"&#129412;",exp:"Completely true! Scotland adopted the unicorn as its national animal in the 12th century. It represents purity and power.",pct:25},
+{fact:"A jiffy is an actual unit of time equal to one hundredth of a second",real:true,cat:"FUNNY WEIRD",emo:"&#9200;",exp:"In physics a jiffy is 10 milliseconds or one hundredth of a second. So Ill be back in a jiffy is actually very fast!",pct:35},
+{fact:"Hot water freezes faster than cold water",real:true,cat:"FUNNY WEIRD",emo:"&#10052;",exp:"This is called the Mpemba effect and scientists still dont fully understand why it happens. But experiments confirm it does!",pct:30},
+{fact:"Your stomach acid is strong enough to dissolve metal",real:true,cat:"HUMAN BODY",emo:"&#129324;",exp:"Hydrochloric acid in your stomach has a pH of 1-2 which can dissolve zinc and other metals. Your stomach lining replaces itself every 3-4 days to survive.",pct:45},
+{fact:"The average person walks enough in their lifetime to circle the Earth 5 times",real:true,cat:"HUMAN BODY",emo:"&#128694;",exp:"The average person walks about 100000 miles in their lifetime. The Earth is about 25000 miles around. So thats roughly 4-5 trips!",pct:40},
+{fact:"A cockroach can live for a week without its head",real:true,cat:"ANIMALS",emo:"&#128027;",exp:"Roaches breathe through holes in their body not their head. They eventually die from dehydration not losing their head.",pct:50},
+{fact:"The tongue is the strongest muscle in the body",real:false,cat:"HUMAN BODY",emo:"&#128069;",exp:"Cap! The tongue is actually multiple muscles working together. The strongest single muscle is the masseter (jaw muscle).",pct:65},
+{fact:"Astronauts grow up to 2 inches taller in space",real:true,cat:"SPACE",emo:"&#128125;",exp:"Without gravity compressing the spine the vertebrae spread apart. Astronauts can grow 1-2 inches in space but shrink back on Earth.",pct:45},
+{fact:"There is a planet made entirely of diamonds",real:true,cat:"SPACE",emo:"&#128142;",exp:"Planet 55 Cancri e is thought to be covered in graphite and diamond. Its worth about 26.9 nonillion dollars. Good luck getting there.",pct:30},
+{fact:"Pineapple takes 2-3 years to grow",real:true,cat:"FOOD",emo:"&#127821;",exp:"A single pineapple takes about 2-3 years to grow from planting to harvest. Each plant only produces one pineapple at a time.",pct:35},
+{fact:"Chocolate milk was invented in Jamaica",real:true,cat:"FOOD",emo:"&#127851;",exp:"An Irish botanist named Hans Sloane invented chocolate milk in Jamaica in the late 1600s. He mixed cocoa with milk to make it taste better.",pct:25},
+{fact:"Cats have fewer toes on their back paws than front paws",real:true,cat:"ANIMALS",emo:"&#128049;",exp:"Cats have 5 toes on each front paw but only 4 on each back paw. Thats 18 toes total!",pct:30},
+{fact:"A snail can sleep for 3 years",real:true,cat:"ANIMALS",emo:"&#128012;",exp:"If conditions arent right snails can sleep for up to 3 years. They need moisture to survive so they sleep through dry periods.",pct:40},
+{fact:"The moon has moonquakes",real:true,cat:"SPACE",emo:"&#127769;",exp:"NASA's Apollo missions detected moonquakes. Some are caused by tidal forces from Earth. The moon is more active than we thought!",pct:35},
+{fact:"If you fold a piece of paper 42 times it would reach the moon",real:true,cat:"FUNNY WEIRD",emo:"&#128196;",exp:"Due to exponential doubling a paper folded 42 times would be about 440000 km thick. The moon is about 384000 km away!",pct:20},
+{fact:"Dolphins sleep with one eye open",real:true,cat:"ANIMALS",emo:"&#128044;",exp:"Dolphins let one half of their brain sleep at a time while the other stays alert. One eye stays open to watch for predators.",pct:45},
+{fact:"Mars has a mountain 3 times taller than Mount Everest",real:true,cat:"SPACE",emo:"&#127956;",exp:"Olympus Mons on Mars is about 72000 feet tall. Mount Everest is only 29000 feet. Mars has the tallest mountain in our solar system!",pct:40},
+{fact:"Humans can only use 10% of their brain",real:false,cat:"HUMAN BODY",emo:"&#129504;",exp:"Total cap! Brain scans show we use virtually all parts of our brain. Different areas are active at different times but no part is wasted.",pct:60},
+{fact:"An apple in the morning is more effective at waking you up than coffee",real:true,cat:"FOOD",emo:"&#127822;",exp:"Apples contain natural sugars and vitamins that give sustained energy. They dont have caffeine but the fiber prevents energy crashes.",pct:35},
+{fact:"Wombat poop is cube shaped",real:true,cat:"ANIMALS",emo:"&#129335;",exp:"Wombats produce cube-shaped droppings! Scientists discovered their intestines have varying elasticity which forms the unique shape.",pct:25},
+{fact:"Your bones are 5 times stronger than steel of the same weight",real:true,cat:"HUMAN BODY",emo:"&#129460;",exp:"Bone is incredibly strong for its weight. A cubic inch of bone can bear a load of about 19000 pounds. Your skeleton is amazing!",pct:30},
+{fact:"There are more possible chess games than atoms in the observable universe",real:true,cat:"FUNNY WEIRD",emo:"&#9823;",exp:"The Shannon number estimates about 10 to the power of 120 possible chess games. There are only about 10 to the power of 80 atoms in the universe.",pct:35},
+{fact:"Butterflies taste with their feet",real:true,cat:"ANIMALS",emo:"&#129419;",exp:"Butterflies have taste sensors on their feet so they can identify plants by landing on them. They literally walk on their food to taste it.",pct:40},
+{fact:"Saturn could float in water because its less dense",real:true,cat:"SPACE",emo:"&#127754;",exp:"Saturns density is about 0.687 grams per cubic cm while water is 1. If you had a big enough bathtub Saturn would float!",pct:25},
+{fact:"Humans are the only animals that blush",real:true,cat:"HUMAN BODY",emo:"&#128563;",exp:"Charles Darwin called blushing the most peculiar and most human of all expressions. No other animal is known to blush.",pct:50},
+{fact:"A teaspoon of neutron star weighs about 6 billion tons",real:true,cat:"SPACE",emo:"&#11088;",exp:"Neutron stars are incredibly dense. The matter is packed so tightly that a teaspoon would weigh as much as a mountain on Earth.",pct:30},
+{fact:"Cucumbers are 96% water making them the most watery food",real:false,cat:"FOOD",emo:"&#129362;",exp:"Close but cap! Lettuce is actually about 96% water while cucumbers are about 95%. Both are basically crunchy water though.",pct:55},
+{fact:"The shortest war in history lasted 38 minutes",real:true,cat:"FUNNY WEIRD",emo:"&#9876;",exp:"The Anglo-Zanzibar War of 1896 lasted between 38 and 45 minutes. Zanzibar surrendered after the British bombarded the palace.",pct:35},
+{fact:"Koalas have fingerprints almost identical to humans",real:true,cat:"ANIMALS",emo:"&#128040;",exp:"Koala fingerprints are so similar to human ones that they could theoretically contaminate crime scenes. Even experts have trouble telling them apart.",pct:25},
+{fact:"Space smells like seared steak and metal",real:true,cat:"SPACE",emo:"&#128125;",exp:"Astronauts report that after spacewalks their suits smell like seared steak burnt metal and gunpowder. Space has a smell!",pct:20},
+{fact:"A group of cats is called a clowder",real:true,cat:"ANIMALS",emo:"&#128049;",exp:"While most people say a group of cats its officially called a clowder. A group of kittens is called a kindle!",pct:30},
+{fact:"You can hear sounds in space if you listen carefully",real:false,cat:"SPACE",emo:"&#128266;",exp:"Total cap! Space is a vacuum with no air molecules to carry sound waves. In space no one can hear you scream literally!",pct:40},
+{fact:"Strawberries have more vitamin C than oranges",real:true,cat:"FOOD",emo:"&#127827;",exp:"Cup for cup strawberries contain about 85mg of vitamin C while oranges have about 70mg. Strawberries win the vitamin C battle!",pct:30},
+{fact:"Your brain uses 20% of your total energy despite being only 2% of body weight",real:true,cat:"HUMAN BODY",emo:"&#129504;",exp:"Your brain is an energy hog! It consumes about 20% of your bodys total energy and oxygen even though its relatively tiny.",pct:45},
+{fact:"Sloths can hold their breath longer than dolphins",real:true,cat:"ANIMALS",emo:"&#129445;",exp:"Sloths can hold their breath for up to 40 minutes by slowing their heart rate. Dolphins can only manage about 10 minutes.",pct:20},
+{fact:"The Eiffel Tower grows about 6 inches in summer due to heat expansion",real:true,cat:"FUNNY WEIRD",emo:"&#128508;",exp:"Metal expands when heated. In summer the iron structure of the Eiffel Tower can grow up to 6 inches taller than in winter.",pct:35},
+{fact:"Humans and giraffes have the same number of neck bones",real:true,cat:"ANIMALS",emo:"&#129426;",exp:"Both humans and giraffes have exactly 7 cervical vertebrae in their necks. Giraffe bones are just much much longer!",pct:25},
+{fact:"Venus is the only planet that spins clockwise",real:true,cat:"SPACE",emo:"&#127759;",exp:"Venus rotates in the opposite direction to most planets. Scientists think a massive collision billions of years ago flipped it upside down.",pct:30},
+{fact:"Apples float in water because they are 25% air",real:true,cat:"FOOD",emo:"&#127822;",exp:"Apples are about 25% air which makes them less dense than water. Thats why bobbing for apples works!",pct:40},
+{fact:"A bolt of lightning contains enough energy to toast 100000 slices of bread",real:true,cat:"FUNNY WEIRD",emo:"&#9889;",exp:"A single lightning bolt contains about 1 billion joules of energy. Thats enough to make a LOT of toast!",pct:25},
+{fact:"Babies are born with 300 bones but adults only have 206",real:true,cat:"HUMAN BODY",emo:"&#128118;",exp:"Babies have about 300 bones that slowly fuse together as they grow. By adulthood many have merged leaving only 206.",pct:45},
+{fact:"The footprints on the moon will last for 100 million years",real:true,cat:"SPACE",emo:"&#127769;",exp:"With no wind or water on the moon to erode them the Apollo astronauts footprints will remain for an incredibly long time.",pct:50},
+{fact:"Spiders have blue blood",real:true,cat:"ANIMALS",emo:"&#128375;",exp:"Spider blood contains copper-based hemocyanin instead of iron-based hemoglobin. This makes their blood appear blue instead of red.",pct:25},
+{fact:"A cloud can weigh more than a million pounds",real:true,cat:"SPACE",emo:"&#9729;",exp:"An average cumulus cloud weighs about 1.1 million pounds! It floats because that weight is spread over a huge volume of air.",pct:20},
+{fact:"Eating too many carrots can turn your skin orange",real:true,cat:"FOOD",emo:"&#129365;",exp:"Carotenosis is a real condition where excess beta-carotene from carrots turns your skin yellowish-orange. Its harmless but weird!",pct:40},
+{fact:"Polar bears have black skin under their white fur",real:true,cat:"ANIMALS",emo:"&#128059;",exp:"Polar bear skin is jet black to absorb heat from the sun. Their fur is actually transparent not white and appears white because it reflects light.",pct:30},
+{fact:"There are more trees on Earth than stars in the Milky Way",real:true,cat:"FUNNY WEIRD",emo:"&#127794;",exp:"Earth has about 3 trillion trees while the Milky Way has 100-400 billion stars. Trees outnumber our galaxys stars by a lot!",pct:20},
+{fact:"The human eye can see about 10 million different colors",real:true,cat:"HUMAN BODY",emo:"&#128064;",exp:"The average human eye can distinguish about 10 million different colors thanks to three types of cone cells in the retina.",pct:35},
+{fact:"Pluto is smaller than Russia",real:true,cat:"SPACE",emo:"&#127759;",exp:"Plutos surface area is about 16.7 million square km while Russia is about 17.1 million square km. Russia is literally bigger than a dwarf planet!",pct:25},
+{fact:"Avocados are poisonous to birds",real:true,cat:"FOOD",emo:"&#129361;",exp:"Avocados contain persin which is toxic to most birds. It can cause respiratory distress and even death. Never feed avocado to your pet bird!",pct:30},
+{fact:"A group of porcupines is called a prickle",real:true,cat:"ANIMALS",emo:"&#129428;",exp:"Fittingly a group of porcupines is called a prickle. Animal group names are surprisingly creative!",pct:35},
+{fact:"The sun makes a sound but we cant hear it in space",real:true,cat:"SPACE",emo:"&#127774;",exp:"The sun produces sound waves from its internal vibrations. NASA has converted these vibrations into audible sound. Its a deep humming noise.",pct:30},
+{fact:"Chewing gum stays in your stomach for 7 years if swallowed",real:false,cat:"FOOD",emo:"&#128068;",exp:"Cap! While gum is harder to digest your body passes it within a few days just like other indigestible food. Not 7 years!",pct:55},
+{fact:"A day on Mercury lasts 59 Earth days",real:true,cat:"SPACE",emo:"&#127759;",exp:"Mercury rotates very slowly. One solar day on Mercury is actually about 176 Earth days. Imagine waiting that long for sunset!",pct:35},
+{fact:"Penguins propose to their mates with a pebble",real:true,cat:"ANIMALS",emo:"&#128039;",exp:"Male penguins search for the perfect pebble to present to their chosen female. If she accepts the pebble they become mates!",pct:45},
+{fact:"Lemon contains more sugar than strawberry",real:true,cat:"FOOD",emo:"&#127819;",exp:"Lemons actually contain about 70% sugar by dry weight. They taste sour because of the high citric acid content that masks the sweetness.",pct:15},
+{fact:"Your body contains enough iron to make a 3 inch nail",real:true,cat:"HUMAN BODY",emo:"&#128296;",exp:"The average adult body contains about 3-4 grams of iron. Thats enough to forge a small nail!",pct:30},
+{fact:"There is a species of jellyfish that is immortal",real:true,cat:"ANIMALS",emo:"&#129724;",exp:"Turritopsis dohrnii can revert to its juvenile form after reaching maturity. It can theoretically do this forever making it biologically immortal.",pct:35},
+{fact:"In space astronauts cannot cry because tears dont fall",real:true,cat:"SPACE",emo:"&#128557;",exp:"Without gravity tears just form a blob around your eyes instead of rolling down your face. Crying in space is very uncomfortable!",pct:30},
+{fact:"Octopuses have blue blood",real:true,cat:"ANIMALS",emo:"&#129425;",exp:"Like spiders octopuses use copper-based hemocyanin instead of iron-based hemoglobin. This makes their blood blue!",pct:35},
+{fact:"Your fingernails grow faster on your dominant hand",real:true,cat:"HUMAN BODY",emo:"&#128133;",exp:"The nails on your dominant hand grow slightly faster because that hand gets more blood flow from frequent use.",pct:40},
+{fact:"There is a planet where it rains glass sideways",real:true,cat:"SPACE",emo:"&#127759;",exp:"On planet HD 189733b winds blow at 5400 mph and the atmosphere contains silicate particles that form glass rain flying sideways!",pct:20},
+{fact:"Almonds are members of the peach family",real:true,cat:"FOOD",emo:"&#129372;",exp:"Almonds are actually the seeds of a fruit closely related to peaches and plums. They belong to the same botanical family!",pct:25},
+{fact:"Dolphins give each other names",real:true,cat:"ANIMALS",emo:"&#128044;",exp:"Dolphins develop their own unique whistle that acts as a name. Other dolphins use that specific whistle to call them!",pct:40},
+{fact:"The Sahara Desert is bigger than the USA",real:true,cat:"FUNNY WEIRD",emo:"&#127964;",exp:"The Sahara covers about 9.2 million square km while the USA is about 9.8 million. Its almost as big as the entire United States!",pct:45},
+{fact:"Astronauts vote from space using email",real:true,cat:"SPACE",emo:"&#128232;",exp:"NASA astronauts can vote in elections from the International Space Station. They send encrypted ballots via email to the county clerks office.",pct:30},
+{fact:"Ketchup was once sold as medicine",real:true,cat:"FOOD",emo:"&#129383;",exp:"In the 1830s tomato ketchup was sold as Dr Miles Compound Extract of Tomato and was believed to cure diarrhea and other ailments.",pct:25},
+{fact:"There are more fake flamingos in the world than real ones",real:true,cat:"FUNNY WEIRD",emo:"&#129449;",exp:"There are only 2-3 million real flamingos in the world but hundreds of millions of plastic lawn flamingos have been manufactured since 1957!",pct:30},
+{fact:"Your stomach gets a new lining every 3-4 days",real:true,cat:"HUMAN BODY",emo:"&#128567;",exp:"Your stomach acid is so strong that it would digest itself. So the stomach lining completely replaces itself every 3-4 days!",pct:35},
+{fact:"One year on Neptune is 165 Earth years",real:true,cat:"SPACE",emo:"&#127759;",exp:"Neptune is so far from the Sun that it takes 165 Earth years to complete one orbit. Since its discovery in 1846 it has only completed one full orbit!",pct:30},
+{fact:"A group of owls is called a parliament",real:true,cat:"ANIMALS",emo:"&#129417;",exp:"A group of owls is indeed called a parliament. The term comes from CS Lewis book The Chronicles of Narnia where owls held meetings.",pct:35},
+{fact:"Fortune cookies were invented in China",real:false,cat:"FOOD",emo:"&#129360;",exp:"Cap! Fortune cookies were actually invented in California by Japanese Americans in the early 1900s. They have no connection to China!",pct:70},
+{fact:"Dead skin makes up most of household dust",real:true,cat:"FUNNY WEIRD",emo:"&#128168;",exp:"About 70-80% of household dust is made up of dead skin cells. Humans shed about 1.5 million skin flakes every hour!",pct:50},
+{fact:"The International Space Station travels at 17500 mph",real:true,cat:"SPACE",emo:"&#128640;",exp:"The ISS orbits Earth at about 17500 miles per hour completing one orbit every 90 minutes. Astronauts see 16 sunrises every day!",pct:35},
+{fact:"Cats can rotate their ears 180 degrees",real:true,cat:"ANIMALS",emo:"&#128049;",exp:"Cats have 32 muscles in each ear allowing them to rotate their ears 180 degrees. They can move each ear independently too!",pct:40},
+{fact:"Tomatoes were once considered poisonous in Europe",real:true,cat:"FOOD",emo:"&#127813;",exp:"For over 200 years Europeans thought tomatoes were poisonous because acidic tomato juice leached lead from pewter plates making people sick.",pct:30},
+];
+
+function getLT(l){
+if(l<=5)return"Fact Newbie";if(l<=10)return"Fact Checker";if(l<=15)return"Truth Seeker";if(l<=20)return"Myth Buster";if(l<=25)return"Fact Fighter";if(l<=30)return"Truth Warrior";if(l<=35)return"Cap Detector";if(l<=40)return"Fact Machine";if(l<=45)return"Truth Master";if(l<=50)return"Halfway Legend";if(l<=60)return"Fact Destroyer";if(l<=70)return"Truth Emperor";if(l<=80)return"Fact Overlord";if(l<=90)return"Almost Supreme";if(l<=99)return"Final Push";return"SUPREME FACT MASTER";}
+
+function startGame(){initA();startMusic();showLevels();}
+
+function showHome(){
+switchPage('home');
+document.getElementById('hcn').textContent=cl.length;
+document.getElementById('htot').textContent=qs.length;
+totalRight=0;totalAnswered=0;
+for(var k in scores){if(scores[k])totalRight++;totalAnswered++;}
+document.getElementById('hscr').textContent=totalAnswered>0?Math.round(totalRight/totalAnswered*100)+'%':'0%';
+}
+
+function showLevels(){switchPage('levels');renderLvl();}
+function switchPage(id){var p=document.querySelectorAll('.page');for(var i=0;i<p.length;i++)p[i].classList.remove('active');if(document.getElementById(id))document.getElementById(id).classList.add('active');}
+
+function renderLvl(){
+var grid=document.getElementById('lvg');grid.innerHTML='';
+var c=cl.length;document.getElementById('pf').style.width=(c/qs.length*100)+'%';document.getElementById('pt').textContent=c+'/'+qs.length;
+for(var i=0;i<qs.length;i++){var btn=document.createElement('button');var done=cl.indexOf(i)!==-1;var unlocked=i===0||cl.indexOf(i-1)!==-1;
+btn.className='lvb '+(done?'dn':unlocked?'cr':'lk');
+if(done)btn.innerHTML=(i+1)+'<div class="lvs"></div>';else if(unlocked)btn.textContent=i+1;else btn.innerHTML='<span class="lvl">LOCK</span>';
+if(unlocked||done){(function(idx){btn.onclick=function(){openLvl(idx);};})(i);}grid.appendChild(btn);}}
+
+function openLvl(level){
+cur=level;ans=false;switchPage('game');
+document.getElementById('gbn').textContent='Level '+(level+1);
+totalRight=0;totalAnswered=0;
+for(var k in scores){if(scores[k])totalRight++;totalAnswered++;}
+document.getElementById('gsc').textContent='Score: '+totalRight+'/'+totalAnswered;
+var q=qs[level];
+document.getElementById('fcat').textContent=q.cat;
+document.getElementById('femo').innerHTML=q.emo;
+document.getElementById('ftxt').textContent=q.fact;
+document.getElementById('fbtn').className='fact-btn';
+document.getElementById('cbtn').className='cap-btn';
+document.getElementById('rbox').style.display='none';
+document.getElementById('gfill').style.background='linear-gradient(180deg,#0a1a0a,#1a3a1a)';
+}
+
+function answer(isFact){
+if(ans)return;ans=true;
+var q=qs[cur];
+var correct=(isFact===q.real);
+scores[cur]=correct;
+localStorage.setItem('foc1s',JSON.stringify(scores));
+
+if(isFact){
+document.getElementById('fbtn').classList.add('picked');
+document.getElementById('fbtn').classList.add(correct?'correct':'wrong');
+if(!correct)document.getElementById('cbtn').classList.add('correct');
+}else{
+document.getElementById('cbtn').classList.add('picked');
+document.getElementById('cbtn').classList.add(correct?'correct':'wrong');
+if(!correct)document.getElementById('fbtn').classList.add('correct');
+}
+
+playSound(correct);
+
+totalRight=0;totalAnswered=0;
+for(var k in scores){if(scores[k])totalRight++;totalAnswered++;}
+document.getElementById('gsc').textContent='Score: '+totalRight+'/'+totalAnswered;
+
+setTimeout(function(){
+document.getElementById('rbox').style.display='block';
+var rver=document.getElementById('rver');
+if(correct){rver.textContent='CORRECT!';rver.className='result-verdict right';}
+else{rver.textContent='WRONG!';rver.className='result-verdict wrong';}
+document.getElementById('rexp').textContent=q.exp;
+document.getElementById('rpct').textContent=q.pct+'% of people got this right';
+
+if(cl.indexOf(cur)===-1){cl.push(cur);localStorage.setItem('foc1',JSON.stringify(cl));}
+},600);
+}
+
+function nextLvl(){
+if(cur<qs.length-1){openLvl(cur+1);}
+else{
+document.getElementById('endscore').textContent='Final Score: '+totalRight+'/'+qs.length;
+document.getElementById('endov').classList.add('act');
+}
+}
+
+function closeTov(){document.getElementById('tov').classList.remove('act');}
+function closeEnd(){document.getElementById('endov').classList.remove('act');}
+
+function playSound(correct){
+try{if(!ac)return;
+if(correct){
+var notes=[523,659,784];
+for(var i=0;i<notes.length;i++){(function(idx){setTimeout(function(){try{var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='square';o.frequency.value=notes[idx];g.gain.setValueAtTime(0.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.15);o.start(ac.currentTime);o.stop(ac.currentTime+0.15);}catch(e){}},idx*80);})(i);}
+}else{
+var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='square';o.frequency.value=200;g.gain.setValueAtTime(0.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.3);o.start(ac.currentTime);o.stop(ac.currentTime+0.3);
+}}catch(e){}}
+
+function startMusic(){
+try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+if(mo)return;mo=true;document.getElementById('mbtn').textContent='ON';
+var bass=[98,98,110,130,110,98,130,98];
+var mel=[392,440,494,523,587,523,494,440,392,494,523,659,587,523,440,392];
+var bi=0;var mi=0;var beat=0;
+function pb(){if(!mo)return;try{
+var ob=ac.createOscillator();var gb=ac.createGain();ob.connect(gb);gb.connect(ac.destination);ob.type='triangle';ob.frequency.value=bass[bi%bass.length];gb.gain.setValueAtTime(0.05,ac.currentTime);gb.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.12);ob.start(ac.currentTime);ob.stop(ac.currentTime+0.12);bi++;
+if(beat%2===0){var om=ac.createOscillator();var gm=ac.createGain();om.connect(gm);gm.connect(ac.destination);om.type='sine';om.frequency.value=mel[mi%mel.length];gm.gain.setValueAtTime(0.03,ac.currentTime);gm.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.2);om.start(ac.currentTime);om.stop(ac.currentTime+0.2);mi++;}
+if(beat%4===0){var bs=ac.sampleRate*0.02;var buf=ac.createBuffer(1,bs,ac.sampleRate);var d=buf.getChannelData(0);for(var i=0;i<bs;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/bs,3);var src=ac.createBufferSource();var gd=ac.createGain();src.buffer=buf;src.connect(gd);gd.connect(ac.destination);gd.gain.setValueAtTime(0.08,ac.currentTime);src.start(ac.currentTime);}
+beat++;}catch(e){}}
+pb();mt=setInterval(function(){if(mo)pb();},200);}
+
+function togM(){
+if(mo){mo=false;if(mt)clearInterval(mt);document.getElementById('mbtn').textContent='OFF';}
+else{startMusic();}}
+
+showHome();
+</script>
+</body>
+</html>
